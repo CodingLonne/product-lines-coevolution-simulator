@@ -24,7 +24,7 @@ public class World {
 	}
 	
 	public void step() {
-		for (Creature creature : creatures) {
+		for (Creature creature : new ArrayList<Creature>(creatures)) {
 			creature.step();
 		}
 	}
@@ -35,12 +35,13 @@ public class World {
 		return perception;
 	}
 	
-	public void spawnCreatureAt(double x, double y, double radius, double speed, double lookingAt) {
+	public Creature spawnCreatureAt(double x, double y, double radius, double speed, double lookingAt) {
 		Creature creature = new Creature(this, x, y, radius, speed, lookingAt);
 		creatures.add(creature);
 		for (WorldListener listener : listeners) {
 			listener.spawnCreature(creature);
 		}
+		return creature;
 	}
 	
 	public void despawnCreature(Creature creature) {

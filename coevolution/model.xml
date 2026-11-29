@@ -26,9 +26,27 @@
 				<feature name="Circle"/>
 				<feature name="Square"/>
 			</alt>
-			<feature name="Food"/>
-			<feature name="LiveConfig"/>
+			<and mandatory="true" name="Energy">
+				<feature name="Food"/>
+				<alt name="Sleep">
+					<feature name="Naps"/>
+					<feature name="NightSleep"/>
+				</alt>
+			</and>
+			<feature mandatory="true" name="LiveConfig"/>
 			<feature name="Infographics"/>
+			<alt mandatory="true" name="Reproduction">
+				<feature name="AsexualReproduction"/>
+				<feature name="SexualReproduction"/>
+			</alt>
 		</and>
 	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>Reproduction</var>
+				<var>Sleep</var>
+			</imp>
+		</rule>
+	</constraints>
 </featureModel>
