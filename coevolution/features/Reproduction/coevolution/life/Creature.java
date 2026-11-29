@@ -6,7 +6,7 @@ import coevolution.environment.World;
 import jdk.jshell.spi.ExecutionControl.NotImplementedException;
 
 public class Creature {
-	public void fallAsleepSafely() {
+	private void fallAsleepSafely() {
 		original();
 		birthPotentialChildren();
 	}

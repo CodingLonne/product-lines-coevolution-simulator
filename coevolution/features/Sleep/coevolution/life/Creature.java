@@ -7,6 +7,15 @@ import javafx.beans.property.ReadOnlyBooleanProperty;
 public class Creature {
     BooleanProperty isSleeping = new SimpleBooleanProperty(true);
     
+    // don't move/think if asleep
+    public void step() {
+	    if (this.isSleeping()) {
+			this.sleep();
+			return;
+		}
+	    original();
+    }
+    
     // falling asleep and waking up
     public void fallAsleep() {
     	if (this.isSafeSleepPlace() && this.hasNecesities()) {
@@ -28,6 +37,10 @@ public class Creature {
     private boolean isSafeSleepPlace() {
     	// the edge is a safe place to sleep
     	return !getWorld().isInWorld(this);
+    }
+    
+    private void consumeNecesities() {
+    	return;
     }
     
     // methods while sleeping

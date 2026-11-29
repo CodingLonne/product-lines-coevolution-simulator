@@ -11,12 +11,13 @@
 	<feature automatic="selected" name="WorldShape"/>
 	<feature automatic="unselected" name="Circle"/>
 	<feature manual="selected" name="Square"/>
-	<feature automatic="selected" manual="selected" name="Food"/>
-	<feature automatic="selected" name="LiveConfig"/>
-	<feature name="Infographics"/>
+	<feature automatic="selected" name="Energy"/>
+	<feature name="Food"/>
 	<feature automatic="selected" name="Sleep"/>
 	<feature manual="selected" name="Naps"/>
 	<feature automatic="unselected" name="NightSleep"/>
+	<feature automatic="selected" name="LiveConfig"/>
+	<feature name="Infographics"/>
 	<feature automatic="selected" name="Reproduction"/>
 	<feature manual="selected" name="AsexualReproduction"/>
 	<feature automatic="unselected" name="SexualReproduction"/>
