@@ -5,10 +5,19 @@ import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 
 public class Creature {
-    BooleanProperty isSleeping = new SimpleBooleanProperty(false);
+    BooleanProperty isSleeping = new SimpleBooleanProperty(true);
     
     // falling asleep and waking up
     public void fallAsleep() {
+    	if (this.isSafeSleepPlace() && this.hasNecesities()) {
+    		this.consumeNecesities();
+    		fallAsleepSafely();
+    	} else {
+    		this.die();
+    	}
+    }
+    
+    private void fallAsleepSafely() {
     	isSleeping.set(true);
     }
     

@@ -49,4 +49,8 @@ public class MoveableEntity extends Entity {
     	this.setX(this.getX() + Math.cos(dir) * speed);
         this.setY(this.getY() + Math.sin(dir) * speed);
     }
+    
+    public double getLookingAt() {
+    	return lastAngle;
+    }
 }

@@ -17,6 +17,7 @@
 	<feature automatic="selected" name="Sleep"/>
 	<feature manual="selected" name="Naps"/>
 	<feature automatic="unselected" name="NightSleep"/>
-	<feature name="Reproduction"/>
-	<feature name="AsexualReproduction"/>
+	<feature automatic="selected" name="Reproduction"/>
+	<feature manual="selected" name="AsexualReproduction"/>
+	<feature automatic="unselected" name="SexualReproduction"/>
 </configuration>
