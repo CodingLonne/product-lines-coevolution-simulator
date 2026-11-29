@@ -48,5 +48,13 @@ public class Creature extends MoveableEntity {
     public DoubleProperty speedProperty() {
         return speedProperty;
     }
+    
+    private boolean hasNecesities() {
+    	return true;
+    }
+    
+    public void die() {
+    	getWorld().despawnCreature(this);
+    }
 
 }

@@ -2,7 +2,8 @@
 <featureModel>
 	<properties>
 		<graphics key="autolayoutconstraints" value="false"/>
-		<graphics key="legendautolayout" value="true"/>
+		<graphics key="legendposition" value="520,147"/>
+		<graphics key="legendautolayout" value="false"/>
 		<graphics key="showconstraints" value="true"/>
 		<graphics key="showshortnames" value="false"/>
 		<graphics key="layout" value="vertical"/>
@@ -33,6 +34,9 @@
 				<feature name="Naps"/>
 				<feature name="NightSleep"/>
 			</alt>
+			<and name="Reproduction">
+				<feature name="AsexualReproduction"/>
+			</and>
 		</and>
 	</struct>
 	<constraints>

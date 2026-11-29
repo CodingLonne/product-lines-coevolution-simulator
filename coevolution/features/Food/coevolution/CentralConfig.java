@@ -18,7 +18,7 @@ public class CentralConfig {
         this.foodEnergyValueProperty = new SimpleIntegerProperty(100);
         this.foodRequiredForSurvivalProperty = new SimpleIntegerProperty(1);
         this.foodRequiredPerReproductionProperty = new SimpleIntegerProperty(1);
-        this.foodSpawnChancePerTickProperty = new SimpleDoubleProperty(0.02);
+        this.foodSpawnChancePerTickProperty = new SimpleDoubleProperty(0.01);
         this.maxFoodSpawnedProperty = new SimpleIntegerProperty(50);
     }
 

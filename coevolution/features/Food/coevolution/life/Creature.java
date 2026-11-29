@@ -28,15 +28,24 @@ public class Creature {
 		eatTouchingFood();
 		if (getEnergy() <= 0) {
 			// if no energy
-			this.fallAsleep();
-			return;
+			if (this.isSafeSleepPlace() && this.hasNecesities()) {
+				this.fallAsleep();
+				return;
+			} else {
+				this.die();
+				return;
+			}
 		}
-		if (getEnergy() < getEnergyToShelter() + 2*getStepCost(getSpeed())) {
+		if (getEnergy() < getEnergyToShelter() + 2*getStepCost(getSpeed()) && this.hasNecesities()) {
 			// if not enough energy to set next step and still get to edge, then go to edge now.
 			moveToShelter(getSpeed());
 			return;
 		}
 		original();
+	}
+	
+	private boolean hasNecesities() {
+		return original() && getWorld().getConfig().getFoodRequiredForSurvival() <= foodEatenToday;
 	}
 	
 	private double getEnergyToShelter() {
@@ -84,6 +93,7 @@ public class Creature {
 	public void eat(Food food) {
 		setEnergy(getEnergy() + food.getEnergy());
 		getWorld().removeFood(food);
+		foodEatenToday += 1;
 	}
 
 	public double getEnergy() {
