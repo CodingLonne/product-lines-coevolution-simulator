@@ -8,7 +8,6 @@ public class CentralConfig {
     private DoubleProperty creatureDensityProperty;
     private IntegerProperty foodEnergyValueProperty;
     private IntegerProperty foodRequiredForSurvivalProperty;
-    private IntegerProperty foodRequiredPerReproductionProperty;
     private DoubleProperty foodSpawnChancePerTickProperty;
     private IntegerProperty maxFoodSpawnedProperty;
 
@@ -17,7 +16,6 @@ public class CentralConfig {
         this.creatureDensityProperty = new SimpleDoubleProperty(0.0001);
         this.foodEnergyValueProperty = new SimpleIntegerProperty(100);
         this.foodRequiredForSurvivalProperty = new SimpleIntegerProperty(1);
-        this.foodRequiredPerReproductionProperty = new SimpleIntegerProperty(1);
         this.foodSpawnChancePerTickProperty = new SimpleDoubleProperty(0.01);
         this.maxFoodSpawnedProperty = new SimpleIntegerProperty(50);
     }
@@ -68,18 +66,6 @@ public class CentralConfig {
 
     public IntegerProperty foodRequiredForSurvivalProperty() {
         return foodRequiredForSurvivalProperty;
-    }
-
-    public int getFoodRequiredPerReproduction() {
-        return foodRequiredPerReproductionProperty.get();
-    }
-
-    public void setFoodRequiredPerReproduction(int foodRequiredPerReproduction) {
-        foodRequiredPerReproductionProperty.set(foodRequiredPerReproduction);
-    }
-
-    public IntegerProperty foodRequiredPerReproductionProperty() {
-        return foodRequiredPerReproductionProperty;
     }
 
     public double getFoodSpawnChancePerTick() {

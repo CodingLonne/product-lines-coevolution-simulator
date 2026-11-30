@@ -13,13 +13,6 @@
 	<struct>
 		<and abstract="true" mandatory="true" name="coevolution">
 			<feature mandatory="true" name="Base"/>
-			<and mandatory="true" name="Energy">
-				<feature name="Food"/>
-				<alt name="Sleep">
-					<feature name="Naps"/>
-					<feature name="NightSleep"/>
-				</alt>
-			</and>
 			<alt mandatory="true" name="WorldShape">
 				<feature name="Circle"/>
 				<feature name="Square"/>
@@ -28,6 +21,15 @@
 				<feature name="AsexualReproduction"/>
 				<feature name="SexualReproduction"/>
 			</alt>
+			<and mandatory="true" name="Energy">
+				<and name="Food">
+					<feature name="FoodRequirementReproduction"/>
+				</and>
+				<alt name="Sleep">
+					<feature name="Naps"/>
+					<feature name="NightSleep"/>
+				</alt>
+			</and>
 			<and name="Genetics">
 				<feature name="SpeedGene"/>
 				<and name="SizeGene">
@@ -62,5 +64,36 @@
 				<var>ContinuousGenes</var>
 			</eq>
 		</rule>
+		<rule>
+			<imp>
+				<var>FoodRequirementReproduction</var>
+				<var>Reproduction</var>
+			</imp>
+		</rule>
 	</constraints>
+	<featureOrder userDefined="true">
+		<feature name="Base"/>
+		<feature name="Energy"/>
+		<feature name="Sleep"/>
+		<feature name="Naps"/>
+		<feature name="NightSleep"/>
+		<feature name="Reproduction"/>
+		<feature name="AsexualReproduction"/>
+		<feature name="SexualReproduction"/>
+		<feature name="Genetics"/>
+		<feature name="ContinuousGenes"/>
+		<feature name="BasicMutation"/>
+		<feature name="NormalDistributionMutation"/>
+		<feature name="SpeedGene"/>
+		<feature name="SizeGene"/>
+		<feature name="SenseGene"/>
+		<feature name="Hunting"/>
+		<feature name="WorldShape"/>
+		<feature name="Circle"/>
+		<feature name="Square"/>
+		<feature name="Food"/>
+		<feature name="LiveConfig"/>
+		<feature name="FoodRequirementReproduction"/>
+		<feature name="Infographics"/>
+	</featureOrder>
 </featureModel>

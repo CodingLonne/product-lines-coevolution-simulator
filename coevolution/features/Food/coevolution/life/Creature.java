@@ -44,4 +44,12 @@ public class Creature {
 		getWorld().removeFood(food);
 		foodEatenToday += 1;
 	}
+	
+	public int getFoodEatenToday() {
+		return foodEatenToday;
+	}
+	
+	public void setFoodEatenToday(int foodEaten) {
+		this.foodEatenToday = foodEaten;
+	}
 }
