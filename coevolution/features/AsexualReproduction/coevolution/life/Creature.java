@@ -15,7 +15,7 @@ public class Creature {
 	}
 	
 	private Creature makeChild() {
-		Creature child = getWorld().makeChildFor(this);
+		Creature child = getWorld().spawnCreatureAt(this.getX(), this.getY(), this.getLookingAt());
 		child.setEnergy(0);
 		return child;
 	}

@@ -13,19 +13,6 @@
 	<struct>
 		<and abstract="true" mandatory="true" name="coevolution">
 			<feature mandatory="true" name="Base"/>
-			<and name="Genetics">
-				<and mandatory="true" name="ContinuousGenes">
-					<feature name="SpeedGene"/>
-					<and name="SizeGene">
-						<feature name="Hunting"/>
-					</and>
-					<feature name="SenseGene"/>
-				</and>
-			</and>
-			<alt mandatory="true" name="WorldShape">
-				<feature name="Circle"/>
-				<feature name="Square"/>
-			</alt>
 			<and mandatory="true" name="Energy">
 				<feature name="Food"/>
 				<alt name="Sleep">
@@ -33,12 +20,27 @@
 					<feature name="NightSleep"/>
 				</alt>
 			</and>
-			<feature mandatory="true" name="LiveConfig"/>
-			<feature name="Infographics"/>
+			<alt mandatory="true" name="WorldShape">
+				<feature name="Circle"/>
+				<feature name="Square"/>
+			</alt>
 			<alt mandatory="true" name="Reproduction">
 				<feature name="AsexualReproduction"/>
 				<feature name="SexualReproduction"/>
 			</alt>
+			<and name="Genetics">
+				<feature name="SpeedGene"/>
+				<and name="SizeGene">
+					<feature name="Hunting"/>
+				</and>
+				<feature name="SenseGene"/>
+				<alt name="ContinuousGenes">
+					<feature name="BasicMutation"/>
+					<feature name="NormalDistributionMutation"/>
+				</alt>
+			</and>
+			<feature mandatory="true" name="LiveConfig"/>
+			<feature name="Infographics"/>
 		</and>
 	</struct>
 	<constraints>
@@ -47,6 +49,18 @@
 				<var>Reproduction</var>
 				<var>Sleep</var>
 			</imp>
+		</rule>
+		<rule>
+			<eq>
+				<disj>
+					<var>SpeedGene</var>
+					<disj>
+						<var>SizeGene</var>
+						<var>SenseGene</var>
+					</disj>
+				</disj>
+				<var>ContinuousGenes</var>
+			</eq>
 		</rule>
 	</constraints>
 </featureModel>

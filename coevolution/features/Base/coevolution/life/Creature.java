@@ -1,6 +1,5 @@
 package coevolution.life;
 
-import coevolution.life.MoveableEntity;
 import coevolution.environment.Entity;
 import coevolution.environment.World;
 import javafx.beans.property.DoubleProperty;
@@ -9,9 +8,9 @@ import javafx.beans.property.SimpleDoubleProperty;
 public class Creature extends MoveableEntity {
 	private DoubleProperty speedProperty;
 	
-    public Creature(World world, double x, double y, double radius, double speed, double lookingAt) {
-    	super(world, x, y, radius, lookingAt);
-    	this.speedProperty = new SimpleDoubleProperty(speed);
+    public Creature(World world, double x, double y, double lookingAt) {
+    	super(world, x, y, world.getConfig().getDefaultRadius(), lookingAt);
+    	this.speedProperty = new SimpleDoubleProperty(world.getConfig().getDefaultSpeed());
     }
     
     public void step() {

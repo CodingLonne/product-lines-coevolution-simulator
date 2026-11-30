@@ -29,7 +29,8 @@ public class WorldView extends Pane implements World.WorldListener {
     	// do shape specific configs
     	this.connectToWorld(world);
     }
-
+    
+    private void connectToWorld(World world) {}
 
     public void spawnCreature(Creature creature) {
     	CreatureCircle body = new CreatureCircle(this, creature);
