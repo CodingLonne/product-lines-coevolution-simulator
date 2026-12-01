@@ -10,12 +10,18 @@ _TYPE_MAP = {
     "str": ("StringProperty", "SimpleStringProperty", "String", '""'),
 }
 
+def _imports(prop_class: str, simple_prop_class: str) -> str:
+    return (
+        f"import javafx.beans.property.{prop_class};\n"
+        f"import javafx.beans.property.{simple_prop_class};\n"
+    )
 
 def generate_property(name: str, kind: Literal["int", "double", "str", "bool"]) -> str:
     prop_class, simple_prop_class, java_type, default = _TYPE_MAP[kind]
     capitalized = name[0].upper() + name[1:]
 
-    return (
+    return _imports(prop_class, simple_prop_class) + (
+        f"\n"
         f"private {prop_class} {name}Property;\n"
         f"public CentralConfig() {{\n"
         f"    this.{name}Property = new {simple_prop_class}({default});\n"
