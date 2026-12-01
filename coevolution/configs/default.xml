@@ -16,9 +16,9 @@
 	<feature manual="selected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
-	<feature name="SizeGene"/>
+	<feature manual="selected" name="SizeGene"/>
 	<feature name="Hunting"/>
-	<feature name="SenseGene"/>
+	<feature manual="selected" name="SenseGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature manual="selected" name="BasicMutation"/>
 	<feature automatic="unselected" name="NormalDistributionMutation"/>
