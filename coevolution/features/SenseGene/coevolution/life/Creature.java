@@ -10,6 +10,10 @@ public class Creature {
 		this.senseProperty = new SimpleDoubleProperty(genome.getSense());
 	}
 	
+	private double getStepCost(double speed) {
+		return original(speed)+getWorld().getConfig().getSenseCostPerUnit()*getSense();
+	}
+	
 	public double getSense() {
 	    return senseProperty.get();
 	}
