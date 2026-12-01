@@ -33,7 +33,7 @@ public class World {
                 case 2:  x = h - t;  y = h;      facing = -Math.PI / 2; break; // bottom
                 default: x = -h;     y = h - t;  facing = 0;            break; // left
             }
-            spawnCreatureAt(x, y, config.getDefaultRadius(),config.getDefaultSpeed(), facing);
+            spawnCreatureAt(x, y, facing);
         }
     }
 

@@ -35,8 +35,8 @@ public class World {
 		return perception;
 	}
 	
-	public Creature spawnCreatureAt(double x, double y, double radius, double speed, double lookingAt) {
-		Creature creature = new Creature(this, x, y, radius, speed, lookingAt);
+	public Creature spawnCreatureAt(double x, double y, double lookingAt) {
+		Creature creature = new Creature(this, x, y, lookingAt);
 		creatures.add(creature);
 		for (WorldListener listener : listeners) {
 			listener.spawnCreature(creature);
