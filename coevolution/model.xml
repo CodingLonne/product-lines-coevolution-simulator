@@ -24,6 +24,10 @@
 			<and mandatory="true" name="Energy">
 				<and name="Food">
 					<feature name="FoodRequirementReproduction"/>
+					<feature name="FoodFromPrey"/>
+				</and>
+				<and name="Hunting">
+					<feature name="SizeBasedHunting"/>
 				</and>
 				<alt name="Sleep">
 					<feature name="Naps"/>
@@ -31,10 +35,9 @@
 				</alt>
 			</and>
 			<and name="Genetics">
+				<feature name="HuntingGene"/>
 				<feature name="SpeedGene"/>
-				<and name="SizeGene">
-					<feature name="Hunting"/>
-				</and>
+				<feature name="SizeGene"/>
 				<feature name="SenseGene"/>
 				<alt name="ContinuousGenes">
 					<feature name="BasicMutation"/>
@@ -70,6 +73,30 @@
 				<var>Reproduction</var>
 			</imp>
 		</rule>
+		<rule>
+			<imp>
+				<var>SizeBasedHunting</var>
+				<var>SizeGene</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Hunting</var>
+				<disj>
+					<var>SizeBasedHunting</var>
+					<var>HuntingGene</var>
+				</disj>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<conj>
+					<var>Food</var>
+					<var>Hunting</var>
+				</conj>
+				<var>FoodFromPrey</var>
+			</imp>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
@@ -80,6 +107,7 @@
 		<feature name="Reproduction"/>
 		<feature name="AsexualReproduction"/>
 		<feature name="SexualReproduction"/>
+		<feature name="Hunting"/>
 		<feature name="Genetics"/>
 		<feature name="ContinuousGenes"/>
 		<feature name="BasicMutation"/>
@@ -87,7 +115,6 @@
 		<feature name="SpeedGene"/>
 		<feature name="SizeGene"/>
 		<feature name="SenseGene"/>
-		<feature name="Hunting"/>
 		<feature name="WorldShape"/>
 		<feature name="Circle"/>
 		<feature name="Square"/>
@@ -95,5 +122,8 @@
 		<feature name="LiveConfig"/>
 		<feature name="FoodRequirementReproduction"/>
 		<feature name="Infographics"/>
+		<feature name="HuntingGene"/>
+		<feature name="FoodFromPrey"/>
+		<feature name="SizeBasedHunting"/>
 	</featureOrder>
 </featureModel>

@@ -1,0 +1,29 @@
+package coevolution.life;
+
+public class Creature {
+    private boolean canHunt(Creature other) {
+    	return true;
+    }
+    
+    public boolean hunts(Creature other) {
+    	return this.canHunt(other) && !other.canHunt(this);
+    }
+    
+    public void step() {
+    	eatAllPrey();
+    	original();
+    }
+    
+    private void eatAllPrey() {
+    	for (Creature c : getWorld().getCreatures()) {
+    		if (this.canHunt(c) && this.touches(c)) {
+    			eatPrey(c);
+    		}
+    	}
+    }
+    
+    private void eatPrey(Creature prey) {
+    	setEnergy(getEnergy() + getWorld().getConfig().getMinPreyEnergyValue() + prey.getEnergy());
+    	prey.die();
+    }
+}
