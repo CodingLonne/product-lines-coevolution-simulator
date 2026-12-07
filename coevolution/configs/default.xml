@@ -12,11 +12,11 @@
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature manual="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
-	<feature manual="selected" name="Expiration"/>
-	<feature name="MorningRespawn"/>
+	<feature name="Expiration"/>
+	<feature manual="selected" name="MorningRespawn"/>
 	<feature automatic="selected" name="Sleep"/>
 	<feature automatic="unselected" name="Naps"/>
-	<feature manual="selected" name="NightSleep"/>
+	<feature automatic="selected" manual="selected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
 	<feature manual="selected" name="SizeGene"/>

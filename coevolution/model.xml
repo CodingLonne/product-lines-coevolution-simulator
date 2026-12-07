@@ -74,6 +74,12 @@
 				<var>Reproduction</var>
 			</imp>
 		</rule>
+		<rule>
+			<imp>
+				<var>MorningRespawn</var>
+				<var>NightSleep</var>
+			</imp>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
@@ -99,5 +105,8 @@
 		<feature name="LiveConfig"/>
 		<feature name="FoodRequirementReproduction"/>
 		<feature name="Infographics"/>
+		<feature name="FoodDistributionMethods"/>
+		<feature name="Expiration"/>
+		<feature name="MorningRespawn"/>
 	</featureOrder>
 </featureModel>
