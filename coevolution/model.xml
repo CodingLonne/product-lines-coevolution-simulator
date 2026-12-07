@@ -24,6 +24,10 @@
 			<and mandatory="true" name="Energy">
 				<and name="Food">
 					<feature name="FoodRequirementReproduction"/>
+					<or name="FoodDistributionMethods">
+						<feature name="Expiration"/>
+						<feature name="MorningRespawn"/>
+					</or>
 				</and>
 				<alt name="Sleep">
 					<feature name="Naps"/>

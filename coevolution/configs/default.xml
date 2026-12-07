@@ -11,6 +11,9 @@
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature manual="selected" name="FoodRequirementReproduction"/>
+	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
+	<feature manual="selected" name="Expiration"/>
+	<feature name="MorningRespawn"/>
 	<feature automatic="selected" name="Sleep"/>
 	<feature automatic="unselected" name="Naps"/>
 	<feature manual="selected" name="NightSleep"/>
