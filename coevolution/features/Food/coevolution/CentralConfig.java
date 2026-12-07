@@ -10,6 +10,8 @@ public class CentralConfig {
     private IntegerProperty foodRequiredForSurvivalProperty;
     private DoubleProperty foodSpawnChancePerTickProperty;
     private IntegerProperty maxFoodSpawnedProperty;
+    private IntegerProperty minFoodExpirationTimeProperty;
+    private IntegerProperty maxFoodExpirationTimeProperty;
 
     public CentralConfig() {
         this.fullEnergyProperty = new SimpleDoubleProperty(2000);
@@ -18,6 +20,8 @@ public class CentralConfig {
         this.foodRequiredForSurvivalProperty = new SimpleIntegerProperty(1);
         this.foodSpawnChancePerTickProperty = new SimpleDoubleProperty(0.01);
         this.maxFoodSpawnedProperty = new SimpleIntegerProperty(50);
+        this.minFoodExpirationTimeProperty = new SimpleIntegerProperty(100);
+        this.maxFoodExpirationTimeProperty = new SimpleIntegerProperty(200);
     }
 
     public double getFullEnergy() {
@@ -90,5 +94,19 @@ public class CentralConfig {
 
     public IntegerProperty maxFoodSpawnedProperty() {
         return maxFoodSpawnedProperty;
+    }
+    
+    public int getMinFoodExpirationTime() {
+    	return minFoodExpirationTimeProperty.get();
+    }
+    public int getMaxFoodExpirationTime() {
+    	return maxFoodExpirationTimeProperty.get();
+    }
+    
+    public void setMinFoodExpirationTimeProperty(int minFoodExpirationTime) {
+    	minFoodExpirationTimeProperty.set(minFoodExpirationTime);
+    }
+    public void setMaxFoodExpirationTimeProperty(int maxFoodExpirationTime) {
+    	maxFoodExpirationTimeProperty.set(maxFoodExpirationTime);
     }
 }

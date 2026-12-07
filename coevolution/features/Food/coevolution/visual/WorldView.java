@@ -23,12 +23,26 @@ public class WorldView {
                         dot.centerXProperty().bind(f.xProperty().add(centerXProperty()));
                         dot.centerYProperty().bind(f.yProperty().add(centerYProperty()));
                         dot.radiusProperty().bind(f.radiusProperty());
-                        dot.setFill(OurColors.foodColor);
+                        dot.setFill(OurColors.foodColor);                        
                         foodBodies.put(f, dot);
                         getChildren().add(dot);
                     }
                     for (Food f : change.getRemoved()) {
                         getChildren().remove(foodBodies.remove(f));
+                    }
+                    for (Food f : change.getList()) {
+                    	if(f.getExpirationTime() < world.getConfig().getMinFoodExpirationTime()/2) {
+                    		Circle dot = foodBodies.get(f);
+                        	getChildren().remove(dot);
+                        	dot.setFill(OurColors.spoilingFoodColor2);
+                        	getChildren().add(dot);
+                    	}
+                    	else if(f.getExpirationTime() < world.getConfig().getMinFoodExpirationTime()) {                        
+                        	Circle dot = foodBodies.get(f);
+                        	getChildren().remove(dot);
+                        	dot.setFill(OurColors.spoilingFoodColor1);
+                        	getChildren().add(dot);
+                        }
                     }
                 }
             }
