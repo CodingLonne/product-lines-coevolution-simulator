@@ -28,6 +28,10 @@
 				</and>
 				<and name="Hunting">
 					<feature name="SizeBasedHunting"/>
+					<or name="FoodDistributionMethods">
+						<feature name="Expiration"/>
+						<feature name="MorningRespawn"/>
+					</or>
 				</and>
 				<alt name="Sleep">
 					<feature name="Naps"/>
@@ -102,6 +106,8 @@
 			<imp>
 				<var>HuntingGene</var>
 				<var>EnumGenes</var>
+				<var>MorningRespawn</var>
+				<var>NightSleep</var>
 			</imp>
 		</rule>
 	</constraints>
@@ -132,5 +138,8 @@
 		<feature name="HuntingGene"/>
 		<feature name="FoodFromPrey"/>
 		<feature name="SizeBasedHunting"/>
+		<feature name="FoodDistributionMethods"/>
+		<feature name="Expiration"/>
+		<feature name="MorningRespawn"/>
 	</featureOrder>
 </featureModel>
