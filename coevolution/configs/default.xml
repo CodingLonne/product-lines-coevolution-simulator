@@ -14,12 +14,12 @@
 	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature manual="selected" name="Hunting"/>
 	<feature name="SizeBasedHunting"/>
-	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
+	<feature name="FoodDistributionMethods"/>
 	<feature name="Expiration"/>
-	<feature manual="selected" name="MorningRespawn"/>
+	<feature name="MorningRespawn"/>
 	<feature automatic="selected" name="Sleep"/>
 	<feature automatic="unselected" name="Naps"/>
-	<feature automatic="selected" manual="selected" name="NightSleep"/>
+	<feature manual="selected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
 	<feature manual="selected" name="HuntingGene"/>
 	<feature manual="selected" name="SpeedGene"/>
