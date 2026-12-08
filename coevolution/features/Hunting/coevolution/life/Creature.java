@@ -1,5 +1,7 @@
 package coevolution.life;
 
+import java.util.List;
+
 public class Creature {
     private boolean canHunt(Creature other) {
     	return true;

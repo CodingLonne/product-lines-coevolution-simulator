@@ -43,6 +43,7 @@
 					<feature name="BasicMutation"/>
 					<feature name="NormalDistributionMutation"/>
 				</alt>
+				<feature name="EnumGenes"/>
 			</and>
 			<feature mandatory="true" name="LiveConfig"/>
 			<feature name="Infographics"/>
@@ -95,6 +96,12 @@
 					<var>Hunting</var>
 				</conj>
 				<var>FoodFromPrey</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>HuntingGene</var>
+				<var>EnumGenes</var>
 			</imp>
 		</rule>
 	</constraints>
