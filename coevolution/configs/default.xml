@@ -31,8 +31,8 @@
 	<feature manual="selected" name="SenseGene"/>
 	<feature manual="selected" name="DisengageHuntGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>
-	<feature manual="selected" name="BasicMutation"/>
-	<feature automatic="unselected" name="NormalDistributionMutation"/>
+	<feature automatic="unselected" name="BasicMutation"/>
+	<feature manual="selected" name="NormalDistributionMutation"/>
 	<feature name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature name="Infographics"/>
