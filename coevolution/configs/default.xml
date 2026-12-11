@@ -11,24 +11,24 @@
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature manual="selected" name="FoodRequirementReproduction"/>
-	<feature automatic="selected" name="FoodFromPrey"/>
-	<feature manual="selected" name="Hunting"/>
-	<feature name="SizeBasedHunting"/>
-	<feature name="FoodDistributionMethods"/>
-	<feature name="Expiration"/>
+	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
+	<feature manual="selected" name="Expiration"/>
 	<feature name="MorningRespawn"/>
+	<feature automatic="selected" name="FoodFromPrey"/>
+	<feature automatic="selected" manual="selected" name="Hunting"/>
+	<feature manual="selected" name="SizeBasedHunting"/>
 	<feature automatic="selected" name="Sleep"/>
-	<feature automatic="unselected" name="Naps"/>
-	<feature manual="selected" name="NightSleep"/>
+	<feature manual="selected" name="Naps"/>
+	<feature automatic="unselected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
-	<feature manual="selected" name="HuntingGene"/>
+	<feature name="HuntingGene"/>
 	<feature manual="selected" name="SpeedGene"/>
-	<feature manual="selected" name="SizeGene"/>
+	<feature automatic="selected" manual="selected" name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature manual="selected" name="BasicMutation"/>
 	<feature automatic="unselected" name="NormalDistributionMutation"/>
-	<feature automatic="selected" name="EnumGenes"/>
+	<feature name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature name="Infographics"/>
 </configuration>

@@ -5,8 +5,8 @@ public class CentralConfig {
   private IntegerProperty maxFoodExpirationTimeProperty;
 
   public CentralConfig() {
-	  this.minFoodExpirationTimeProperty = new SimpleIntegerProperty(100);
-	  this.maxFoodExpirationTimeProperty = new SimpleIntegerProperty(200);
+	  this.minFoodExpirationTimeProperty = new SimpleIntegerProperty(1000);
+	  this.maxFoodExpirationTimeProperty = new SimpleIntegerProperty(2000);
   }
   
   public int getMinFoodExpirationTime() {
