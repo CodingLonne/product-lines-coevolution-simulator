@@ -8,6 +8,8 @@
 	<feature automatic="selected" name="Reproduction"/>
 	<feature manual="selected" name="AsexualReproduction"/>
 	<feature automatic="unselected" name="SexualReproduction"/>
+	<feature manual="selected" name="ShortTermMemory"/>
+	<feature automatic="selected" name="ShortTermMemorySleep"/>
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature manual="selected" name="FoodRequirementReproduction"/>

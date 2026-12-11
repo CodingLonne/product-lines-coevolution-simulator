@@ -21,6 +21,9 @@
 				<feature name="AsexualReproduction"/>
 				<feature name="SexualReproduction"/>
 			</alt>
+			<and name="ShortTermMemory">
+				<feature name="ShortTermMemorySleep"/>
+			</and>
 			<and mandatory="true" name="Energy">
 				<and name="Food">
 					<feature name="FoodRequirementReproduction"/>
@@ -106,6 +109,15 @@
 			<imp>
 				<var>HuntingGene</var>
 				<var>EnumGenes</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<conj>
+					<var>ShortTermMemory</var>
+					<var>Sleep</var>
+				</conj>
+				<var>ShortTermMemorySleep</var>
 			</imp>
 		</rule>
 	</constraints>
