@@ -16,6 +16,12 @@ public class Creature extends MoveableEntity {
     public void step() {
     	// look around
     	Perception perception = getWorld().perceive(this);
+    	// if necesity -> go there regardless
+    	Entity closestNecessity = perception.getClosestNecessity();
+    	if (closestNecessity != null) {
+    		this.moveToEntity(closestNecessity, getSpeed());
+    		return;
+    	}
     	// if threat -> run
     	Entity closestThreat = perception.getClosestThreat();
     	if (closestThreat != null) {
