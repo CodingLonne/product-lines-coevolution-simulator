@@ -48,6 +48,7 @@
 				<feature name="SpeedGene"/>
 				<feature name="SizeGene"/>
 				<feature name="SenseGene"/>
+				<feature name="DisengageHuntGene"/>
 				<alt name="ContinuousGenes">
 					<feature name="BasicMutation"/>
 					<feature name="NormalDistributionMutation"/>
@@ -71,7 +72,10 @@
 					<var>SpeedGene</var>
 					<disj>
 						<var>SizeGene</var>
-						<var>SenseGene</var>
+						<disj>
+							<var>SenseGene</var>
+							<var>DisengageHuntGene</var>
+						</disj>
 					</disj>
 				</disj>
 				<var>ContinuousGenes</var>
@@ -126,6 +130,12 @@
 			<imp>
 				<var>DisengageHunt</var>
 				<var>Ignoring</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>DisengageHuntGene</var>
+				<var>DisengageHunt</var>
 			</imp>
 		</rule>
 	</constraints>

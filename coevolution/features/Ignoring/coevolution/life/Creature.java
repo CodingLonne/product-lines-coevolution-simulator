@@ -9,7 +9,7 @@ public class Creature {
     	ignoredEntities.add(entity.getId());
     }
     
-    private List<Integer> getIgnored() {
+    public List<Integer> getIgnored() {
     	return ignoredEntities;
     }
 }

@@ -7,11 +7,11 @@ import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 
 public class Creature {
-	private double disengageThreshold = 0;
+	private double disengageHuntThreshold = 0;
 	
 	private boolean considerQuitingHunt(double currentDistance, double previousDistance) {
 		double gained = currentDistance-previousDistance;
-		return gained > getDisengageThreshold();
+		return gained > getDisengageHuntThreshold();
 	}
 	
 	private void reactNecessity(Entity necessity) {
@@ -27,11 +27,11 @@ public class Creature {
     	original(desire);
     }
     
-    private double getDisengageThreshold() {
-    	return disengageThreshold;
+    private double getDisengageHuntThreshold() {
+    	return disengageHuntThreshold;
     }
     
-    private void setDisengageThreshold(double disengageThreshold) {
-    	this.disengageThreshold = disengageThreshold;
+    private void setDisengageHuntThreshold(double disengageThreshold) {
+    	this.disengageHuntThreshold = disengageThreshold;
     }
 }
