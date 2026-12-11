@@ -23,6 +23,7 @@
 			</alt>
 			<and name="ShortTermMemory">
 				<feature name="ShortTermMemorySleep"/>
+				<feature name="Ignoring"/>
 			</and>
 			<and mandatory="true" name="Energy">
 				<and name="Food">
@@ -35,6 +36,7 @@
 				</and>
 				<and name="Hunting">
 					<feature name="SizeBasedHunting"/>
+					<feature name="DisengageHunt"/>
 				</and>
 				<alt name="Sleep">
 					<feature name="Naps"/>
@@ -118,6 +120,12 @@
 					<var>Sleep</var>
 				</conj>
 				<var>ShortTermMemorySleep</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>DisengageHunt</var>
+				<var>Ignoring</var>
 			</imp>
 		</rule>
 	</constraints>
