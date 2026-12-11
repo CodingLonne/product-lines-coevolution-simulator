@@ -82,9 +82,9 @@ public class World {
 	}
 	
 	public int claimNextId() {
-		int claimId = nextID;
+		int claimedId = nextID;
 		nextID += 1;
-		return id;
+		return claimedId;
 	}
 	
 }

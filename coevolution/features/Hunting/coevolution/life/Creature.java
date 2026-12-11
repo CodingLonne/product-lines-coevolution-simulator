@@ -17,7 +17,7 @@ public class Creature {
     }
     
     private void eatAllPrey() {
-    	for (Creature c : getWorld().getCreatures()) {
+    	for (Creature c : new ArrayList<Creature>(getWorld().getCreatures())) {
     		if (this.canHunt(c) && this.touches(c)) {
     			eatPrey(c);
     		}

@@ -8,7 +8,7 @@ import javafx.beans.property.SimpleDoubleProperty;
 public class Creature extends MoveableEntity {
 	private DoubleProperty speedProperty;
 	
-    public Creature(World world, int id, double x, double y, double lookingAt) {
+    public Creature(World world, double x, double y, double lookingAt) {
     	super(world, x, y, world.getConfig().getDefaultRadius(), lookingAt);
     	this.speedProperty = new SimpleDoubleProperty(world.getConfig().getDefaultSpeed());
     }

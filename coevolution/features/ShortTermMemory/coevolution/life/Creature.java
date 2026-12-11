@@ -10,15 +10,18 @@ import javafx.beans.property.ReadOnlyObjectProperty;
 
 public class Creature {
     private StringProperty currentActionProperty = new SimpleStringProperty("");
-    private ObjectProperty<Entity> currentlyReactingToProperty = new SimpleObjectProperty<Entity>(null);
-
+    private ObjectProperty<Entity> focussedEntityProperty = new SimpleObjectProperty<Entity>(null);
+    private double distanceFocussedEntity = 0;
+    
     private String lastAction = "";
-    private Entity lastReactedTo = null;
+    private Entity lastFocus = null;
+    private double lastDistanceTo = 0;
 
 
     public void step() {
         this.lastAction = currentActionProperty.get();
-        this.lastReactedTo = currentlyReactingToProperty.get();
+        this.lastFocus = focussedEntityProperty.get();
+        this.lastDistanceTo = distanceFocussedEntity;
         original();
     }
 
@@ -46,20 +49,35 @@ public class Creature {
         return currentActionProperty.get();
     }
 
-    public Entity currentlyReactingTo() {
-        return currentlyReactingToProperty.get();
+    public Entity getCurrentFocus() {
+        return focussedEntityProperty.get();
     }
 
     private void setAction(String action, Entity reactingTo) {
         currentActionProperty.set(action);
-        currentlyReactingToProperty.set(reactingTo);
+        focussedEntityProperty.set(reactingTo);
+        if (focussedEntityProperty.get() != null) {
+        	distanceFocussedEntity = this.distanceTo(reactingTo);
+        }
     }
 
     public ReadOnlyStringProperty currentActionProperty() {
         return currentActionProperty;
     }
 
-    public ReadOnlyObjectProperty currentlyReactingToProperty() {
-        return currentlyReactingToProperty;
+    public ReadOnlyObjectProperty<Entity> focussedEntityProperty() {
+        return focussedEntityProperty;
+    }
+    
+    private String getLastAction() {
+    	return lastAction;
+    }
+    
+    private Entity getLastFocus() {
+    	return lastFocus;
+    }
+    
+    private double getLastDistanceToFocus() {
+    	return lastDistanceTo;
     }
 }

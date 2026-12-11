@@ -160,5 +160,9 @@
 		<feature name="Expiration"/>
 		<feature name="MorningRespawn"/>
 		<feature name="EnumGenes"/>
+		<feature name="Ignoring"/>
+		<feature name="ShortTermMemory"/>
+		<feature name="ShortTermMemorySleep"/>
+		<feature name="DisengageHunt"/>
 	</featureOrder>
 </featureModel>
