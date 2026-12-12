@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class World {
+	private static int nextID;
 	public interface WorldListener {
 		void spawnCreature(Creature creature);
 		void despawnCreature(Creature creature);
@@ -24,7 +25,7 @@ public class World {
 	}
 	
 	public void step() {
-		for (Creature creature : creatures) {
+		for (Creature creature : new ArrayList<Creature>(creatures)) {
 			creature.step();
 		}
 	}
@@ -35,12 +36,13 @@ public class World {
 		return perception;
 	}
 	
-	public void spawnCreatureAt(double x, double y, double radius, double speed, double lookingAt) {
-		Creature creature = new Creature(this, x, y, radius, speed, lookingAt);
+	public Creature spawnCreatureAt(double x, double y, double lookingAt) {
+		Creature creature = new Creature(this, x, y, lookingAt);
 		creatures.add(creature);
 		for (WorldListener listener : listeners) {
 			listener.spawnCreature(creature);
 		}
+		return creature;
 	}
 	
 	public void despawnCreature(Creature creature) {
@@ -77,6 +79,12 @@ public class World {
 	
 	public CentralConfig getConfig() {
 		return config;
+	}
+	
+	public int claimNextId() {
+		int claimedId = nextID;
+		nextID += 1;
+		return claimedId;
 	}
 	
 }

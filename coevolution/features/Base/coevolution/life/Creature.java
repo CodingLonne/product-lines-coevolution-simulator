@@ -1,6 +1,5 @@
 package coevolution.life;
 
-import coevolution.life.MoveableEntity;
 import coevolution.environment.Entity;
 import coevolution.environment.World;
 import javafx.beans.property.DoubleProperty;
@@ -9,27 +8,49 @@ import javafx.beans.property.SimpleDoubleProperty;
 public class Creature extends MoveableEntity {
 	private DoubleProperty speedProperty;
 	
-    public Creature(World world, double x, double y, double radius, double speed, double lookingAt) {
-    	super(world, x, y, radius, lookingAt);
-    	this.speedProperty = new SimpleDoubleProperty(speed);
+    public Creature(World world, double x, double y, double lookingAt) {
+    	super(world, x, y, world.getConfig().getDefaultRadius(), lookingAt);
+    	this.speedProperty = new SimpleDoubleProperty(world.getConfig().getDefaultSpeed());
     }
     
     public void step() {
     	// look around
     	Perception perception = getWorld().perceive(this);
+    	// if necessity -> go there (necessities are reserved for when survival is at stake)
+    	Entity closestNecessity = perception.getClosestNecessity();
+    	if (closestNecessity != null) {
+    		reactNecessity(closestNecessity);
+    		return;
+    	}
     	// if threat -> run
     	Entity closestThreat = perception.getClosestThreat();
     	if (closestThreat != null) {
-    		this.moveAwayFromEntity(closestThreat, getSpeed());
+    		reactThreat(closestThreat);
     		return;
     	}
     	// if desire -> walk towards
     	Entity closestDesire = perception.getClosestDesire();
     	if (closestDesire != null) {
-    		this.moveToEntity(closestDesire, getSpeed());
+    		reactDesire(closestDesire);
     		return;
     	}
     	// else wander
+    	wander();
+    }
+    
+    private void reactNecessity(Entity necessity) {
+    	this.moveToEntity(necessity, getSpeed());
+    }
+    
+    private void reactThreat(Entity threat) {
+    	this.moveAwayFromEntity(threat, getSpeed());
+    }
+    
+    private void reactDesire(Entity desire) {
+    	this.moveToEntity(desire, getSpeed());
+    }
+    
+    private void wander() {
     	if (getWorld().isInWorld(this)) {
     		this.moveForward(getSpeed());
     	} else {
@@ -47,6 +68,14 @@ public class Creature extends MoveableEntity {
 
     public DoubleProperty speedProperty() {
         return speedProperty;
+    }
+    
+    private boolean hasNecesities() {
+    	return true;
+    }
+    
+    public void die() {
+    	getWorld().despawnCreature(this);
     }
 
 }

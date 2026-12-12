@@ -13,22 +13,166 @@
 	<struct>
 		<and abstract="true" mandatory="true" name="coevolution">
 			<feature mandatory="true" name="Base"/>
-			<and name="Genetics">
-				<and mandatory="true" name="ContinuousGenes">
-					<feature name="SpeedGene"/>
-					<and name="SizeGene">
-						<feature name="Hunting"/>
-					</and>
-					<feature name="SenseGene"/>
-				</and>
-			</and>
 			<alt mandatory="true" name="WorldShape">
 				<feature name="Circle"/>
 				<feature name="Square"/>
 			</alt>
-			<feature name="Food"/>
-			<feature name="LiveConfig"/>
+			<alt mandatory="true" name="Reproduction">
+				<feature name="AsexualReproduction"/>
+				<feature name="SexualReproduction"/>
+			</alt>
+			<and name="ShortTermMemory">
+				<feature name="ShortTermMemorySleep"/>
+				<feature name="Ignoring"/>
+			</and>
+			<and mandatory="true" name="Energy">
+				<and name="Food">
+					<feature name="FoodRequirementReproduction"/>
+					<or name="FoodDistributionMethods">
+						<feature name="Expiration"/>
+						<feature name="MorningRespawn"/>
+					</or>
+					<feature name="FoodFromPrey"/>
+				</and>
+				<and name="Hunting">
+					<feature name="SizeBasedHunting"/>
+					<feature name="DisengageHunt"/>
+				</and>
+				<alt name="Sleep">
+					<feature name="Naps"/>
+					<feature name="NightSleep"/>
+				</alt>
+			</and>
+			<and name="Genetics">
+				<feature name="HuntingGene"/>
+				<feature name="SpeedGene"/>
+				<feature name="SizeGene"/>
+				<feature name="SenseGene"/>
+				<feature name="DisengageHuntGene"/>
+				<alt name="ContinuousGenes">
+					<feature name="BasicMutation"/>
+					<feature name="NormalDistributionMutation"/>
+				</alt>
+				<feature name="EnumGenes"/>
+			</and>
+			<feature mandatory="true" name="LiveConfig"/>
 			<feature name="Infographics"/>
 		</and>
 	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>Reproduction</var>
+				<var>Sleep</var>
+			</imp>
+		</rule>
+		<rule>
+			<eq>
+				<disj>
+					<var>SpeedGene</var>
+					<disj>
+						<var>SizeGene</var>
+						<disj>
+							<var>SenseGene</var>
+							<var>DisengageHuntGene</var>
+						</disj>
+					</disj>
+				</disj>
+				<var>ContinuousGenes</var>
+			</eq>
+		</rule>
+		<rule>
+			<imp>
+				<var>FoodRequirementReproduction</var>
+				<var>Reproduction</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>SizeBasedHunting</var>
+				<var>SizeGene</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Hunting</var>
+				<disj>
+					<var>SizeBasedHunting</var>
+					<var>HuntingGene</var>
+				</disj>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<conj>
+					<var>Food</var>
+					<var>Hunting</var>
+				</conj>
+				<var>FoodFromPrey</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>HuntingGene</var>
+				<var>EnumGenes</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<conj>
+					<var>ShortTermMemory</var>
+					<var>Sleep</var>
+				</conj>
+				<var>ShortTermMemorySleep</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>DisengageHunt</var>
+				<var>Ignoring</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>DisengageHuntGene</var>
+				<var>DisengageHunt</var>
+			</imp>
+		</rule>
+	</constraints>
+	<featureOrder userDefined="true">
+		<feature name="Base"/>
+		<feature name="Energy"/>
+		<feature name="Sleep"/>
+		<feature name="Naps"/>
+		<feature name="NightSleep"/>
+		<feature name="Reproduction"/>
+		<feature name="AsexualReproduction"/>
+		<feature name="SexualReproduction"/>
+		<feature name="Hunting"/>
+		<feature name="Genetics"/>
+		<feature name="ContinuousGenes"/>
+		<feature name="BasicMutation"/>
+		<feature name="NormalDistributionMutation"/>
+		<feature name="SpeedGene"/>
+		<feature name="SizeGene"/>
+		<feature name="SenseGene"/>
+		<feature name="WorldShape"/>
+		<feature name="Circle"/>
+		<feature name="Square"/>
+		<feature name="Food"/>
+		<feature name="LiveConfig"/>
+		<feature name="FoodRequirementReproduction"/>
+		<feature name="Infographics"/>
+		<feature name="HuntingGene"/>
+		<feature name="FoodFromPrey"/>
+		<feature name="SizeBasedHunting"/>
+		<feature name="FoodDistributionMethods"/>
+		<feature name="Expiration"/>
+		<feature name="MorningRespawn"/>
+		<feature name="EnumGenes"/>
+		<feature name="Ignoring"/>
+		<feature name="ShortTermMemory"/>
+		<feature name="ShortTermMemorySleep"/>
+		<feature name="DisengageHunt"/>
+	</featureOrder>
 </featureModel>

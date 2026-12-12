@@ -5,6 +5,7 @@ import coevolution.environment.World;
 import coevolution.visual.OurColors;
 import coevolution.visual.WorldView;
 import javafx.scene.shape.Circle;
+import javafx.scene.paint.Color;
 
 public class CreatureCircle extends Circle {
 	
@@ -13,5 +14,6 @@ public class CreatureCircle extends Circle {
     	this.centerYProperty().bind(worldView.centerYProperty().add(creature.yProperty()));
     	this.radiusProperty().bind(creature.radiusProperty());
     	this.setFill(OurColors.creatureColor);
+    	this.setStroke(Color.BLACK);
     }
 }
